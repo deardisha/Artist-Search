@@ -1,0 +1,23 @@
+runtime: nodejs20
+instance_class: F2
+
+env_variables:
+  NODE_ENV: "production"
+  MONGO_URI: "mongodb+srv://admin:Dadminl1711@cluster0.uddsk7i.mongodb.net/artist-search-app?retryWrites=true&w=majority&appName=Cluster0"
+  JWT_SECRET: "superSecretKey123"
+  CLIENT_ID: "9da612089ed40b419ce3"
+  CLIENT_SECRET: "60bc6f01a33e51d1d434af7efaa65a8d"
+
+handlers:
+  # Serve static assets from React build
+  - url: /static
+    static_dir: artist-search-frontend/build/static
+
+  # Serve all other frontend assets (CSS, JS, etc.)
+  - url: /(.*\.(js|css|png|jpg|svg|ico|json|txt|woff|woff2|ttf|eot|map))$
+    static_files: artist-search-frontend/build/\1
+    upload: artist-search-frontend/build/.*\.(js|css|png|jpg|svg|ico|json|txt|woff|woff2|ttf|eot|map)$
+
+  - url: /.*
+    static_files: artist-search-frontend/build/index.html
+    upload: artist-search-frontend/build/index.html
